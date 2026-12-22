@@ -8,7 +8,8 @@ An entry that breaks one of them on any clip is rejected, however good its pictu
 | Limit | How it is checked |
 |---|---|
 | 4 CPU cores | Linux: the process is pinned to 4 cores. macOS cannot pin, so CPU time beyond 4 cores is charged as extra time |
-| 33.3 ms per frame | Every single frame, not an average. Median of 3 runs, because SVT-AV1 with several threads is not exactly repeatable |
+| Median frame under 10 ms | Checked separately for every clip and bandwidth |
+| No frame over 33.3 ms | Every single frame, not an average. Median of 3 runs, because SVT-AV1 with several threads is not exactly repeatable |
 | Bandwidth | Total size, plus the delay each frame would have on a link of exactly that speed (first second excluded) |
 | Size of every frame | No frame may take longer than 150 ms to send on that link (first frame: 500 ms) |
 | No look-ahead | A frame must come out before the next goes in |
@@ -44,4 +45,4 @@ Needs cmake, ninja, ffmpeg, dav1d, Python with numpy and Pillow. SVT-AV1 revisio
 Then give an AI coding agent `PROGRAM.md`. It edits `work/Source/Lib` and runs `python3 attempt.py "idea"`, which tests the change and keeps
 it only if it is accepted. Accepted changes become the new baseline. `results.tsv` lists every attempt, including the failed ones.
 
-Baseline on an Apple M4 Pro: SVT-AV1 preset 9, 0 of 24 tests break a limit, public score 32.41.
+Baseline on an Apple M4 Pro: SVT-AV1 real-time mode (`rtc=1`, which supports presets 7-13), preset 9, median at most 5.2 ms, 0 of 24 tests break a limit, public score 32.41.

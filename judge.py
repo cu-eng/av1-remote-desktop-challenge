@@ -59,7 +59,7 @@ def test(bench, group, clip, kbps, params, repeats):
 
 def broken(r):
     b = []
-    for k, lim, t in (("max_ms", "max_frame_ms", "slowest frame {:.1f} ms"), ("first_ms", "max_first_frame_ms", "first frame {:.1f} ms"), ("size_ms", "max_frame_size_as_link_ms", "largest frame takes {:.0f} ms to send"), ("first_size_ms", "max_first_frame_size_as_link_ms", "first frame takes {:.0f} ms to send"), ("used", "max_total_over_cap", "{:.2f}x the bandwidth"), ("link_ms", "max_link_delay_ms", "{:.0f} ms network delay")):
+    for k, lim, t in (("p50_ms", "max_median_frame_ms", "median frame {:.1f} ms"), ("max_ms", "max_frame_ms", "slowest frame {:.1f} ms"), ("first_ms", "max_first_frame_ms", "first frame {:.1f} ms"), ("size_ms", "max_frame_size_as_link_ms", "largest frame takes {:.0f} ms to send"), ("first_size_ms", "max_first_frame_size_as_link_ms", "first frame takes {:.0f} ms to send"), ("used", "max_total_over_cap", "{:.2f}x the bandwidth"), ("link_ms", "max_link_delay_ms", "{:.0f} ms network delay")):
         if r[k] > LIM[lim]: b.append(t.format(r[k]) + f" (limit {LIM[lim]})")
     return b
 
@@ -70,7 +70,7 @@ def main():
     params = a.params.split() if a.params is not None else f.read_text().split() if f and f.exists() else LIM["baseline_params"]
     try:
         for p in params:
-            if not re.fullmatch(r"[a-z0-9-]+=-?[0-9.]+", p) or p.split("=")[0] in ("tbr", "rc", "pred-struct", "lookahead", "width", "height", "fps", "fps-num", "fps-denom", "mbr", "resize-mode"): raise Rejected("forbidden parameter " + p)
+            if not re.fullmatch(r"[a-z0-9-]+=-?[0-9.]+", p) or p.split("=")[0] in ("rtc", "tbr", "rc", "pred-struct", "lookahead", "width", "height", "fps", "fps-num", "fps-denom", "mbr", "resize-mode"): raise Rejected("forbidden parameter " + p)
         bench = build(e); res = [test(bench, g, c, k, params, 1 if a.quick else LIM["repeats"]) for g in (["public"] if a.public else ["public", "hidden"]) for c in CLIPS for k in LIM["bandwidths_kbps"]]
     except Rejected as x: print("REJECTED:", x); return 1
     print(f"{'clip':8}{'kbit/s':>7}{'used':>6}{'max ms':>8}{'p50':>6}{'first':>7}{'link ms':>8}{'size ms':>8}{'PSNR':>7}{'worst5%':>8}{'SSIM':>8}{'block':>7}{'text':>7}{'text5%':>8}")

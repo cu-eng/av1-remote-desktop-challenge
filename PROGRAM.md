@@ -13,7 +13,7 @@ Rules:
 - Never change or work around judge.py, bench.c, compare.c, attempt.py, limits.json, the clips or the baseline. Never open `clips/hidden`.
 - No special treatment of the test clips: no detecting them, their size, length or frame numbers.
 - The output must remain standard AV1. It may differ from the baseline's output in any way.
-- Use free time per frame sensibly: the starting point needs about 27 of 33.3 ms in its slowest frame, but only 2-5 ms in a typical one.
+- Use free time per frame sensibly: the starting point needs about 27 of 33.3 ms in its slowest frame, but its median is only 2-5 ms and may rise to 10. Always stay in real-time mode (`rtc=1`, presets 7-13).
 - Run nothing else heavy during a test, it distorts the times.
 
 Where to look first:

@@ -1,6 +1,7 @@
 {
   "fps": 30,
   "cores": 4,
+  "max_median_frame_ms": 10,
   "max_frame_ms": 33.3,
   "max_first_frame_ms": 100,
   "max_frame_size_as_link_ms": 150,
