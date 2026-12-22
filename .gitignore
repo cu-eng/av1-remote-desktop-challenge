@@ -1,0 +1,8 @@
+clips/hidden/
+clips/public/*.mkv
+encoder/
+bin/
+bau/
+bau.log
+__pycache__/
+baseline.json
