@@ -1,0 +1,1 @@
+Milder version of 0001: up to 9 steps per frame while the send buffer is nearly empty, to stay under the frame size cap

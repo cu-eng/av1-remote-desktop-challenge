@@ -1,0 +1,1 @@
+Let the quantizer fall by up to 24 instead of 4 steps per frame while the send buffer is nearly empty, so the picture sharpens faster after page jumps

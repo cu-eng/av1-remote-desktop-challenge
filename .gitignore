@@ -6,3 +6,6 @@ bau/
 bau.log
 __pycache__/
 baseline.json
+work/
+baseline-original.json
+entries/*/result.json

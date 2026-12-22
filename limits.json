@@ -1,10 +1,14 @@
 {
+  "fps": 30,
   "cores": 4,
-  "max_frame_ms": 16.6,
+  "max_frame_ms": 33.3,
   "max_first_frame_ms": 100,
+  "max_frame_size_as_link_ms": 150,
+  "max_first_frame_size_as_link_ms": 500,
   "bandwidths_kbps": [2000, 4000, 8000],
   "max_total_over_cap": 1.0,
   "max_link_delay_ms": 250,
   "repeats": 3,
-  "baseline_params": ["preset=9", "lp=3"]
+  "min_gain_db": 0.3,
+  "baseline_params": ["preset=9", "lp=4", "buf-sz=130", "buf-initial-sz=50", "buf-optimal-sz=80", "max-intra-bitrate-pct=1000", "max-inter-bitrate-pct=250"]
 }

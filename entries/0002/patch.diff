@@ -1,0 +1,14 @@
+diff --git a/Source/Lib/Codec/rc_rtc_cbr.c b/Source/Lib/Codec/rc_rtc_cbr.c
+index 56fb073..e951e56 100644
+--- a/Source/Lib/Codec/rc_rtc_cbr.c
++++ b/Source/Lib/Codec/rc_rtc_cbr.c
+@@ -428,7 +428,8 @@ static uint8_t calculate_qindex(PictureControlSet* pcs, SequenceControlSet* scs)
+             EbReferenceObject* ref_obj         = get_ref_obj(pcs, REF_LIST_0, 0);
+             bool               is_higher_layer = ref_obj->tmp_layer_idx < pcs->temporal_layer_index &&
+                 (pcs->ppcs->hierarchical_levels != 0);
+-            int min_limit = is_higher_layer ? 0 : 4;
++            // An almost empty send buffer means the link is idle: let quality recover faster after a large change.
++            int min_limit = rc->buffer_level < rc->optimal_buffer_level / 2 ? 9 : is_higher_layer ? 0 : 4;
+             int max_limit = is_higher_layer ? 32 : 16;
+             min_qindex    = MAX(min_qindex, rc->min_ref_base_q_idx - min_limit * 4);
+             max_qindex    = MIN(max_qindex, rc->min_ref_base_q_idx + max_limit * 4);
